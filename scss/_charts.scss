@@ -413,3 +413,18 @@ $map-connection-gap: 148;
     stroke-width: calc(3 * var(--pwt-map-pixel-size));
     stroke-linejoin: round;
 }
+
+/// Class `pwt-map-status`
+///
+/// Used for what a map shows about itself in its lower left corner. It looks like the panel with
+/// the buttons, and can contain buttons itself.
+.pwt-map-status {
+    @include color-scheme-vars("surface");
+    @include elevation-box-shadow(1);
+
+    position: absolute;
+    inset: auto auto var(--pwt-spacer-2) var(--pwt-spacer-2);
+    background-color: var(--pwt-color-background);
+    color: var(--pwt-color);
+    border-radius: var(--pwt-button-corner-shape);
+}
