@@ -81,13 +81,15 @@
 ///
 /// Used for a `WorldMap`. The colors can be overridden via the `--pwt-world-map-water-color`,
 /// `--pwt-world-map-land-color`, `--pwt-world-map-coast-color`, `--pwt-world-map-border-color`
-/// and `--pwt-world-map-graticule-color` custom properties.
+/// and `--pwt-world-map-graticule-color` custom properties, and how dark the night gets via
+/// `--pwt-world-map-night-opacity`.
 .pwt-world-map {
     --pwt-world-map-water-color: color-mix(in srgb, var(--pwt-color-primary) 6%, var(--pwt-color-surface));
     --pwt-world-map-land-color: var(--pwt-color-neutral);
     --pwt-world-map-coast-color: color-mix(in srgb, var(--pwt-color-on-surface) 30%, transparent);
     --pwt-world-map-border-color: color-mix(in srgb, var(--pwt-color-on-surface) 22%, transparent);
     --pwt-world-map-graticule-color: color-mix(in srgb, var(--pwt-color-on-surface) 8%, transparent);
+    --pwt-world-map-night-opacity: 0.3;
 
     // a stronger tint in the middle gives the water some depth
     background: radial-gradient(
@@ -105,6 +107,14 @@
     stroke: var(--pwt-world-map-graticule-color);
     stroke-width: 1px;
     vector-effect: non-scaling-stroke;
+}
+
+/// Class `pwt-world-map-night`
+///
+/// Used for the image that shades the part of a `WorldMap` where it is night. The image is
+/// black and gets more opaque the further the sun is below the horizon.
+.pwt-world-map-night {
+    opacity: var(--pwt-world-map-night-opacity);
 }
 
 /// Class `pwt-world-map-feature`
