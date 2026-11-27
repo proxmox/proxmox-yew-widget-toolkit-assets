@@ -300,6 +300,18 @@ $map-location-halo-factor: 1.25;
     }
 }
 
+/// Class `pwt-map-connection-shadow`
+///
+/// Used for the shadow of a connection on the map. It bends less than the connection, which
+/// lets the connection look like it rises above the map.
+.pwt-map-connection-shadow {
+    fill: none;
+    stroke: var(--pwt-color-shadow);
+    stroke-width: calc(4 * var(--pwt-map-pixel-size));
+    stroke-linecap: round;
+    opacity: 0.2;
+}
+
 // the length of a pulse of a connection and of the gap to the next one in screen pixels
 $map-connection-pulse: 44;
 $map-connection-gap: 148;
