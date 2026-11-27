@@ -65,7 +65,9 @@
 /// Class `pwt-map-overlay`
 ///
 /// Used for the SVG element with the locations of a `Map`. It is a layer of its own, so that
-/// the browser does not have to draw the map again when they change.
+/// the browser does not have to draw the map again when they change. The `--pwt-map-pixel-size`
+/// custom property is the size of a screen pixel on the map, it keeps stroke widths and font
+/// sizes the same for every size of the map.
 .pwt-map-overlay {
     position: absolute;
     inset: 0;
@@ -130,14 +132,50 @@
 .pwt-map-location {
     --pwt-map-location-color: var(--pwt-color-primary);
     cursor: pointer;
+}
 
-    & > circle {
-        fill: color-mix(in srgb, var(--pwt-map-location-color), transparent 80%);
-        stroke: var(--pwt-map-location-color);
-        stroke-width: 2px;
-        r: calc(var(--pwt-map-location-radius) - 2px);
-        vector-effect: non-scaling-stroke;
+// how much bigger than the radius of a location its halo is
+$map-location-halo-factor: 1.25;
+
+/// Class `pwt-map-location-halo`
+///
+/// Used for the translucent circle around a location, which fades out with a fainter ring. It
+/// grows while the location is hovered.
+.pwt-map-location-halo {
+    fill: color-mix(in srgb, var(--pwt-map-location-color) 35%, transparent);
+    stroke: color-mix(in srgb, var(--pwt-map-location-color) 15%, transparent);
+    stroke-width: calc(var(--pwt-map-location-radius) * 0.5);
+    r: calc(var(--pwt-map-location-radius) * #{$map-location-halo-factor});
+    transition: r 0.15s ease-out;
+
+    .pwt-map-location:hover > & {
+        r: calc(var(--pwt-map-location-radius) * 1.6);
     }
+}
+
+/// Class `pwt-map-location-dot`
+///
+/// Used for the dot in the middle of a location. The outline keeps it apart from its halo and
+/// from a dot it overlaps with.
+.pwt-map-location-dot {
+    fill: var(--pwt-map-location-color);
+    stroke: var(--pwt-color-surface);
+    stroke-width: calc(1.5 * var(--pwt-map-pixel-size));
+    r: calc(var(--pwt-map-location-radius) * 0.8);
+}
+
+/// Class `pwt-map-location-count`
+///
+/// Used for the number of points of a location with more than one point.
+.pwt-map-location-count {
+    fill: var(--pwt-color-surface);
+    font-size: max(10 * var(--pwt-map-pixel-size), var(--pwt-map-location-radius) * 0.7);
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 /// Class `pwt-map-interaction-panel`
@@ -151,18 +189,29 @@
 
 /// Class `pwt-map-location-animated`
 ///
-/// Used to animate a selected location with a pulsing ring.
+/// Used to animate a selected location with a pulsing ring. The ring ignores the pointer, so
+/// that the area that reacts to it does not change with the animation.
 .pwt-map-location-animated {
-    animation: pwt-map-location-pulse 1.2s infinite;
+    fill: none;
+    pointer-events: none;
+    stroke: var(--pwt-map-location-color);
+    stroke-width: calc(2 * var(--pwt-map-pixel-size));
+    animation: pwt-map-location-pulse 1.6s ease-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        r: calc(var(--pwt-map-location-radius) * 1.8);
+    }
 }
 
 @keyframes pwt-map-location-pulse {
+    // starts at the halo and doubles
     from {
-        r: var(--pwt-map-location-radius);
+        r: calc(var(--pwt-map-location-radius) * #{$map-location-halo-factor});
         opacity: 100%;
     }
     to {
-        r: calc(var(--pwt-map-location-radius) * 1.5);
+        r: calc(var(--pwt-map-location-radius) * #{2 * $map-location-halo-factor});
         opacity: 0%;
     }
 }
