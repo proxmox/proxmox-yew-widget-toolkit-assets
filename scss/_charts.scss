@@ -32,6 +32,57 @@
     display: block;
 }
 
+/// Class `pwt-world-map`
+///
+/// Used for a `WorldMap`. The colors can be overridden via the `--pwt-world-map-water-color`,
+/// `--pwt-world-map-land-color`, `--pwt-world-map-coast-color`, `--pwt-world-map-border-color`
+/// and `--pwt-world-map-graticule-color` custom properties.
+.pwt-world-map {
+    --pwt-world-map-water-color: color-mix(in srgb, var(--pwt-color-primary) 6%, var(--pwt-color-surface));
+    --pwt-world-map-land-color: var(--pwt-color-neutral);
+    --pwt-world-map-coast-color: color-mix(in srgb, var(--pwt-color-on-surface) 30%, transparent);
+    --pwt-world-map-border-color: color-mix(in srgb, var(--pwt-color-on-surface) 22%, transparent);
+    --pwt-world-map-graticule-color: color-mix(in srgb, var(--pwt-color-on-surface) 8%, transparent);
+
+    // a stronger tint in the middle gives the water some depth
+    background: radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--pwt-color-primary) 12%, var(--pwt-world-map-water-color)),
+        var(--pwt-world-map-water-color) 75%
+    );
+}
+
+/// Class `pwt-world-map-graticule`
+///
+/// Used for the lines of constant latitude and longitude of a `WorldMap`.
+.pwt-world-map-graticule {
+    fill: none;
+    stroke: var(--pwt-world-map-graticule-color);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+}
+
+/// Class `pwt-world-map-feature`
+///
+/// Used for the shapes of a GeoJSON feature on a `WorldMap`. The `data-kind` attribute holds
+/// the `kind` property of the feature. Its areas are filled, and they are outlined as coast like
+/// its lines, except for the kind `borders`, which has fainter lines.
+.pwt-world-map-feature {
+    fill: var(--pwt-world-map-land-color);
+    stroke: var(--pwt-world-map-coast-color);
+    stroke-width: 1px;
+    stroke-linejoin: round;
+
+    &[data-kind="borders"] {
+        stroke: var(--pwt-world-map-border-color);
+    }
+
+    // not inherited, so it has to be set on the shapes themselves
+    & > path {
+        vector-effect: non-scaling-stroke;
+    }
+}
+
 /// Class `pwt-map-location`
 ///
 /// Used for a location displayed on a `Map`. Its color can be overridden via the
