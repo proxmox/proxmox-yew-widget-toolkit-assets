@@ -177,6 +177,20 @@ $map-location-halo-factor: 1.25;
     r: calc(var(--pwt-map-location-radius) * 0.8);
 }
 
+/// Class `pwt-map-location-shares`
+///
+/// Used for the ring around the dot of a location that shows how its points are divided. Each
+/// share is a circle that is only stroked for its part of the ring, starting at the top.
+.pwt-map-location-shares > circle {
+    fill: none;
+    stroke-width: calc(var(--pwt-map-location-radius) * 0.3);
+    r: var(--pwt-map-location-radius);
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+
 /// Class `pwt-map-location-count`
 ///
 /// Used for the number of points of a location with more than one point.
@@ -229,6 +243,35 @@ $map-location-halo-factor: 1.25;
     }
     to {
         r: calc(var(--pwt-map-location-radius) * #{2 * $map-location-halo-factor});
+        opacity: 0%;
+    }
+}
+
+/// Class `pwt-map-location-ping`
+///
+/// Used for the ring that slowly spreads from a location to draw attention to it. Like the ring of
+/// a selected location it ignores the pointer. Users that prefer reduced motion don't get it.
+.pwt-map-location-ping {
+    fill: none;
+    pointer-events: none;
+    stroke: var(--pwt-map-location-color);
+    stroke-width: calc(1.5 * var(--pwt-map-pixel-size));
+    animation: pwt-map-location-ping 3s ease-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        display: none;
+    }
+}
+
+@keyframes pwt-map-location-ping {
+    from {
+        r: calc(var(--pwt-map-location-radius) * #{$map-location-halo-factor});
+        opacity: 80%;
+    }
+    // stays invisible for the rest of the time, so that it does not look hectic
+    60%,
+    to {
+        r: calc(var(--pwt-map-location-radius) * #{3 * $map-location-halo-factor});
         opacity: 0%;
     }
 }
