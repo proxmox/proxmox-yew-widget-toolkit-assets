@@ -247,6 +247,23 @@ $map-location-halo-factor: 1.25;
     }
 }
 
+/// Class `pwt-map-location-label`
+///
+/// Used for the label next to a location. Like the label of a connection it has an outline that
+/// keeps it readable on top of the map, and it ignores the pointer.
+.pwt-map-location-label {
+    fill: var(--pwt-color-on-surface);
+    font-size: calc(11 * var(--pwt-map-pixel-size));
+    dominant-baseline: central;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    paint-order: stroke;
+    stroke: color-mix(in srgb, var(--pwt-color-surface) 75%, transparent);
+    stroke-width: calc(3 * var(--pwt-map-pixel-size));
+    stroke-linejoin: round;
+}
+
 /// Class `pwt-map-location-ping`
 ///
 /// Used for the ring that slowly spreads from a location to draw attention to it. Like the ring of
