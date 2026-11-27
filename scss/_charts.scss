@@ -180,11 +180,15 @@ $map-location-halo-factor: 1.25;
 
 /// Class `pwt-map-interaction-panel`
 ///
-/// This is used for positioning the panel containing the interactive elements
-/// of a map.
+/// Used for the panel with the buttons of a map, which floats in a corner on top of it.
 .pwt-map-interaction-panel {
+    @include color-scheme-vars("surface");
+    @include elevation-box-shadow(1);
+
     position: absolute;
     inset: var(--pwt-spacer-2) var(--pwt-spacer-2) auto auto;
+    background-color: var(--pwt-color-background);
+    border-radius: var(--pwt-button-corner-shape);
 }
 
 /// Class `pwt-map-location-animated`
