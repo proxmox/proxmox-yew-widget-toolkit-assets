@@ -13,6 +13,26 @@
     color: var(--pwt-legend-color)
 }
 
+/// Class `pwt-map-container`
+///
+/// Used for the outermost element of a `Map`. The buttons of the map are placed relative to it.
+/// Without a height of its own it takes the height from the aspect ratio of the map, but it
+/// shrinks to the space it gets.
+.pwt-map-container {
+    display: block;
+    position: relative;
+    min-height: 0;
+}
+
+/// Class `pwt-map-layers`
+///
+/// Used for the element that stacks the SVG elements of a `Map` on top of each other.
+.pwt-map-layers {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
 /// Class `pwt-map-info`
 ///
 /// Used for the info panel shown when a point is clicked on a map. The transition
@@ -24,12 +44,32 @@
 
 /// Class `pwt-map`
 ///
-/// Used for the base SVG element of the map.
+/// Used for the SVG elements of the map.
 .pwt-map {
     width: 100%;
     height: 100%;
     touch-action: none;
     display: block;
+}
+
+/// Class `pwt-map-background`
+///
+/// Used for the SVG element with the map itself, which gives the `Map` its size. It ignores
+/// the pointer, the overlay on top of it handles that. It is a layer of its own, so that the
+/// browser does not have to draw what is behind the map again when the map is moved.
+.pwt-map-background {
+    pointer-events: none;
+    will-change: transform;
+}
+
+/// Class `pwt-map-overlay`
+///
+/// Used for the SVG element with the locations of a `Map`. It is a layer of its own, so that
+/// the browser does not have to draw the map again when they change.
+.pwt-map-overlay {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
 }
 
 /// Class `pwt-world-map`
