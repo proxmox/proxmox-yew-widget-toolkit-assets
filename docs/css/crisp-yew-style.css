@@ -4903,6 +4903,19 @@ button,
   color: var(--pwt-legend-color);
 }
 
+.pwt-map-container {
+  --pwt-map-connection-color: var(--pwt-color-primary);
+  display: block;
+  position: relative;
+  min-height: 0;
+}
+
+.pwt-map-layers {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
 .pwt-map-info {
   transition: 0s;
   z-index: 100;
@@ -4915,37 +4928,253 @@ button,
   display: block;
 }
 
+.pwt-map-background {
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pwt-map-overlay {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.pwt-world-map {
+  --pwt-world-map-water-color: color-mix(in srgb, var(--pwt-color-primary) 6%, var(--pwt-color-surface));
+  --pwt-world-map-land-color: var(--pwt-color-neutral);
+  --pwt-world-map-coast-color: color-mix(in srgb, var(--pwt-color-on-surface) 30%, transparent);
+  --pwt-world-map-border-color: color-mix(in srgb, var(--pwt-color-on-surface) 22%, transparent);
+  --pwt-world-map-graticule-color: color-mix(in srgb, var(--pwt-color-on-surface) 8%, transparent);
+  --pwt-world-map-night-opacity: 0.3;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--pwt-color-primary) 12%, var(--pwt-world-map-water-color)), var(--pwt-world-map-water-color) 75%);
+}
+
+.pwt-world-map-graticule {
+  fill: none;
+  stroke: var(--pwt-world-map-graticule-color);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.pwt-world-map-night {
+  opacity: var(--pwt-world-map-night-opacity);
+}
+
+.pwt-world-map-feature {
+  fill: var(--pwt-world-map-land-color);
+  stroke: var(--pwt-world-map-coast-color);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+}
+.pwt-world-map-feature[data-kind=borders] {
+  stroke: var(--pwt-world-map-border-color);
+}
+.pwt-world-map-feature > path {
+  vector-effect: non-scaling-stroke;
+}
+
 .pwt-map-location {
   --pwt-map-location-color: var(--pwt-color-primary);
   cursor: pointer;
 }
-.pwt-map-location > circle {
-  fill: color-mix(in srgb, var(--pwt-map-location-color), transparent 80%);
-  stroke: var(--pwt-map-location-color);
-  stroke-width: 2px;
-  r: calc(var(--pwt-map-location-radius) - 2px);
-  vector-effect: non-scaling-stroke;
+
+.pwt-map-location-halo {
+  fill: color-mix(in srgb, var(--pwt-map-location-color) 35%, transparent);
+  stroke: color-mix(in srgb, var(--pwt-map-location-color) 15%, transparent);
+  stroke-width: calc(var(--pwt-map-location-radius) * 0.5);
+  r: calc(var(--pwt-map-location-radius) * 1.25);
+  transition: r 0.15s ease-out;
+}
+.pwt-map-location:hover > .pwt-map-location-halo {
+  r: calc(var(--pwt-map-location-radius) * 1.6);
+}
+
+.pwt-map-location-dot {
+  fill: var(--pwt-map-location-color);
+  stroke: var(--pwt-color-surface);
+  stroke-width: calc(1.5 * var(--pwt-map-pixel-size));
+  r: calc(var(--pwt-map-location-radius) * 0.8);
+}
+
+.pwt-map-location-shares > circle {
+  fill: none;
+  stroke-width: calc(var(--pwt-map-location-radius) * 0.3);
+  r: var(--pwt-map-location-radius);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.pwt-map-location-count {
+  fill: var(--pwt-color-surface);
+  font-size: max(10 * var(--pwt-map-pixel-size), var(--pwt-map-location-radius) * 0.7);
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .pwt-map-interaction-panel {
+  --pwt-color-background: var(--pwt-color-surface) ;
+  --pwt-color: var(--pwt-color-on-surface)  ;
+  box-shadow: var(--pwt-color-shadow) 0px calc(var(--pwt-elevation-level-1) / 2) var(--pwt-elevation-level-1);
   position: absolute;
   inset: var(--pwt-spacer-2) var(--pwt-spacer-2) auto auto;
+  background-color: var(--pwt-color-background);
+  border-radius: var(--pwt-button-corner-shape);
 }
 
 .pwt-map-location-animated {
-  animation: pwt-map-location-pulse 1.2s infinite;
+  fill: none;
+  pointer-events: none;
+  stroke: var(--pwt-map-location-color);
+  stroke-width: calc(2 * var(--pwt-map-pixel-size));
+  animation: pwt-map-location-pulse 1.6s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pwt-map-location-animated {
+    animation: none;
+    r: calc(var(--pwt-map-location-radius) * 1.8);
+  }
 }
 
 @keyframes pwt-map-location-pulse {
   from {
-    r: var(--pwt-map-location-radius);
+    r: calc(var(--pwt-map-location-radius) * 1.25);
     opacity: 100%;
   }
   to {
-    r: calc(var(--pwt-map-location-radius) * 1.5);
+    r: calc(var(--pwt-map-location-radius) * 2.5);
     opacity: 0%;
   }
 }
+.pwt-map-location-label {
+  fill: var(--pwt-color-on-surface);
+  font-size: calc(11 * var(--pwt-map-pixel-size));
+  dominant-baseline: central;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--pwt-color-surface) 75%, transparent);
+  stroke-width: calc(3 * var(--pwt-map-pixel-size));
+  stroke-linejoin: round;
+}
+
+.pwt-map-location-ping {
+  fill: none;
+  pointer-events: none;
+  stroke: var(--pwt-map-location-color);
+  stroke-width: calc(1.5 * var(--pwt-map-pixel-size));
+  animation: pwt-map-location-ping 3s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pwt-map-location-ping {
+    display: none;
+  }
+}
+
+@keyframes pwt-map-location-ping {
+  from {
+    r: calc(var(--pwt-map-location-radius) * 1.25);
+    opacity: 80%;
+  }
+  60%, to {
+    r: calc(var(--pwt-map-location-radius) * 3.75);
+    opacity: 0%;
+  }
+}
+.pwt-map-connection {
+  pointer-events: none;
+}
+
+.pwt-map-connection-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--pwt-map-connection-color) 45%, transparent);
+  stroke-width: calc(1.5 * var(--pwt-map-pixel-size));
+}
+.pwt-map-connection:hover > .pwt-map-connection-line {
+  stroke: var(--pwt-map-connection-color);
+  stroke-width: calc(2.5 * var(--pwt-map-pixel-size));
+}
+
+.pwt-map-connection-shadow {
+  fill: none;
+  stroke: var(--pwt-color-shadow);
+  stroke-width: calc(4 * var(--pwt-map-pixel-size));
+  stroke-linecap: round;
+  opacity: 0.2;
+}
+
+.pwt-map-connection-pulse {
+  --pwt-map-connection-pulse-delay: calc( 44 * (1 - var(--pwt-map-connection-pulse-part)) * var(--pwt-map-pixel-size) );
+  fill: none;
+  stroke: var(--pwt-map-connection-color);
+  stroke-width: calc(2.5 * var(--pwt-map-pixel-size));
+  stroke-linecap: round;
+  stroke-dasharray: calc(
+            44 * var(--pwt-map-connection-pulse-part) * var(--pwt-map-pixel-size)
+        ) calc(
+            192 * var(--pwt-map-pixel-size) -
+                44 * var(--pwt-map-connection-pulse-part) * var(--pwt-map-pixel-size)
+        );
+  opacity: calc(1.2 - var(--pwt-map-connection-pulse-part));
+  animation: pwt-map-connection-flow 2.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pwt-map-connection-pulse {
+    display: none;
+  }
+}
+
+@keyframes pwt-map-connection-flow {
+  from {
+    stroke-dashoffset: calc(
+            192 * var(--pwt-map-pixel-size) - var(--pwt-map-connection-pulse-delay)
+        );
+  }
+  to {
+    stroke-dashoffset: calc(0px - var(--pwt-map-connection-pulse-delay));
+  }
+}
+.pwt-map-connection-arrow {
+  fill: var(--pwt-map-connection-color);
+}
+
+.pwt-map-connection-hit-area {
+  fill: none;
+  stroke: transparent;
+  stroke-width: calc(16 * var(--pwt-map-pixel-size));
+  pointer-events: stroke;
+}
+
+.pwt-map-connection-label {
+  fill: var(--pwt-color-on-surface);
+  font-size: calc(12 * var(--pwt-map-pixel-size));
+  text-anchor: middle;
+  dominant-baseline: central;
+  -webkit-user-select: none;
+  user-select: none;
+  paint-order: stroke;
+  stroke: color-mix(in srgb, var(--pwt-color-surface) 75%, transparent);
+  stroke-width: calc(3 * var(--pwt-map-pixel-size));
+  stroke-linejoin: round;
+}
+
+.pwt-map-status {
+  --pwt-color-background: var(--pwt-color-surface) ;
+  --pwt-color: var(--pwt-color-on-surface)  ;
+  box-shadow: var(--pwt-color-shadow) 0px calc(var(--pwt-elevation-level-1) / 2) var(--pwt-elevation-level-1);
+  position: absolute;
+  inset: auto auto var(--pwt-spacer-2) var(--pwt-spacer-2);
+  background-color: var(--pwt-color-background);
+  color: var(--pwt-color);
+  border-radius: var(--pwt-button-corner-shape);
+}
+
 .pwt-content-spacer {
   --pwt-color-background: var(--pwt-color-surface) ;
   --pwt-color: var(--pwt-color-on-surface)  ;
