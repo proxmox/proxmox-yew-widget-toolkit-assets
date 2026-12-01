@@ -125,6 +125,8 @@
     @include color-scheme-vars(surface);
     @include accent-color-scheme-vars(#{$default-accent-color}-container);
 
+    --pwt-nav-menu-icon-font-size: #{map-get($font-size, "title-medium")};
+
     background: var(--pwt-color-background);
     color: var(--pwt-color);
 
@@ -191,7 +193,7 @@
 }
 
 .pwt-nav-menu-icon {
-    font-size: map-get($font-size, "title-medium");
+    font-size: var(--pwt-nav-menu-icon-font-size);
     line-height: map-get($line-height, "title-medium");
 }
 
